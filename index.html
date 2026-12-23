@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maple & Flour | Artisan Bakery, Portland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff8ef;
+    --cream-2: #f4ede2;
+    --cream-3: #faf3e8;
+    --brown-dark: #512c19;
+    --brown: #6b422d;
+    --brown-text: #51443e;
+    --caramel: #7c5633;
+    --line: #d5c3bb;
+    --peach: #e9b095;
+    --white: #ffffff;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--brown-text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--brown-dark); font-weight: 600; }
+  h3 { font-weight: 500; font-size: 22px; line-height: 30px; }
+  h1 { font-size: 56px; line-height: 64px; letter-spacing: -1.12px; }
+  h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.4px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--caramel); line-height: 16px;
+  }
+  .lead { font-size: 18px; line-height: 28px; color: var(--brown-text); }
+  .container { max-width: 1232px; margin: 0 auto; padding: 0 24px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 24px; border-radius: var(--radius);
+    font-weight: 700; font-size: 15px; letter-spacing: 0.45px; text-transform: uppercase;
+    border: 1px solid var(--brown); transition: background .2s, color .2s;
+    cursor: pointer; font-family: 'Lato', sans-serif; white-space: nowrap;
+  }
+  .btn-solid { background: var(--brown); color: var(--white); }
+  .btn-solid:hover { background: var(--brown-dark); }
+  .btn-outline { background: var(--white); color: var(--brown); }
+  .btn-outline:hover { background: var(--cream-2); }
+  .btn-light { background: var(--cream); color: var(--brown-dark); border-color: var(--cream); }
+  .btn-light:hover { background: var(--white); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+  /* Header */
+  .site-header {
+    background: var(--cream); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .site-header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; padding-bottom: 16px; gap: 24px;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif; font-weight: 600;
+    font-size: 28px; letter-spacing: -0.7px; color: var(--brown-dark); white-space: nowrap;
+  }
+  .nav { display: flex; gap: 32px; align-items: center; }
+  .nav a {
+    font-size: 15px; letter-spacing: 0.3px; color: var(--brown-text);
+    padding-bottom: 4px; border-bottom: 2px solid transparent;
+  }
+  .nav a.active { color: var(--brown-dark); border-bottom-color: var(--brown-dark); padding-bottom: 6px; }
+  .nav a:hover { color: var(--brown-dark); }
+  .header-cta { padding: 10px 20px; font-size: 15px; letter-spacing: 0.45px; text-transform: none; font-weight: 700; }
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 8px 12px; color: var(--brown-dark); font-size: 15px; cursor: pointer; font-family: 'Lato', sans-serif;
+  }
+
+  /* Image placeholders (drop your exported Figma images into these boxes) */
+  .ph {
+    width: 100%; height: 100%; background: var(--cream-2);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--caramel); font-size: 13px; letter-spacing: .4px; padding: 16px;
+  }
+  .frame {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* Hero */
+  .hero { padding: 80px 0 80px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: 24px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+  .hero-media { height: 520px; }
+
+  /* Brand intro */
+  .intro { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 97px 0; }
+  .intro .grid-2 { gap: 56px; }
+  .intro-media { height: 440px; }
+  .intro-copy { display: flex; flex-direction: column; gap: 20px; }
+
+  /* Section heading row */
+  .section { padding: 96px 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .section-head .stack { display: flex; flex-direction: column; gap: 12px; max-width: 672px; }
+  .section-head .sub { font-size: 18px; line-height: 28px; }
+
+  /* Best sellers */
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .product { display: flex; flex-direction: column; }
+  .product-img { height: 224px; background: var(--cream-2); border-bottom: 1px solid var(--line); }
+  .product-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .price { font-weight: 700; font-size: 16px; color: var(--brown-dark); white-space: nowrap; }
+  .product p.desc { font-size: 14px; line-height: 20px; color: var(--brown-text); }
+  .tag {
+    display: inline-block; align-self: flex-start; margin-top: auto;
+    background: var(--cream-2); border: 1px solid var(--line); border-radius: 4px;
+    padding: 5px 11px; font-size: 12px; letter-spacing: .48px; color: var(--brown-text);
+  }
+
+  /* Custom cake promo */
+  .promo { background: var(--brown); padding: 96px 0; }
+  .promo h2 { color: var(--white); }
+  .promo .lead { color: var(--peach); max-width: 576px; }
+  .promo .frame { border-color: #653d28; }
+  .promo .ph { background: #7a4d36; color: var(--cream); }
+  .btn-cream { background: var(--cream); color: var(--brown-dark); border-color: var(--cream); }
+  .promo-copy { display: flex; flex-direction: column; gap: 24px; }
+
+  /* Bakery story */
+  .story { padding: 96px 0; }
+  .story .grid-2 { gap: 56px; }
+  .story-media { height: 462px; }
+  .story-copy { display: flex; flex-direction: column; gap: 24px; }
+
+  /* Weekend brunch */
+  .brunch { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .brunch .section { padding: 96px 0; }
+  .brunch-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .brunch-trio .frame { height: 290px; }
+
+  /* Instagram */
+  .insta { text-align: center; padding: 96px 0; }
+  .insta-head { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 672px; margin: 0 auto 40px; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; padding-top: 8px; margin-bottom: 40px; }
+  .insta-grid .frame { aspect-ratio: 1 / 1; background: var(--cream-2); }
+  .insta .btn { margin: 0 auto; }
+
+  /* Final CTA */
+  .final-cta { background: var(--cream-3); border-top: 1px solid var(--line); text-align: center; padding: 96px 24px; }
+  .final-cta .inner { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+  .final-cta .lead { max-width: 576px; }
+  .final-cta .actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding-top: 8px; }
+
+  /* ===== CONTACT PAGE ===== */
+  .page-head { padding: 64px 0 0; }
+  .page-head .stack { display: flex; flex-direction: column; gap: 12px; max-width: 768px; }
+  .page-head .lead { font-size: 18px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 48px 0 0; align-items: start; }
+  .details-card { padding: 33px; display: flex; flex-direction: column; gap: 32px; }
+  .details-card h3 { font-size: 22px; }
+  .detail-rows { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+  .detail { display: flex; gap: 16px; align-items: flex-start; }
+  .detail .icon {
+    width: 40px; height: 40px; flex-shrink: 0; background: var(--cream-2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--brown);
+  }
+  .detail .icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .detail .label { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--caramel); }
+  .detail .value { font-size: 16px; color: var(--brown-text); }
+  .detail .value a:hover { color: var(--brown-dark); text-decoration: underline; }
+  .hours-card { border-top: 1px solid var(--line); padding-top: 32px; }
+  .hours-list { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+  .hours-list div { display: flex; justify-content: space-between; font-size: 15px; line-height: 20px; }
+  .hours-list div span:last-child { color: var(--brown-text); }
+
+  .form-card { padding: 33px; }
+  .form-card h2 { font-size: 36px; line-height: 44px; margin-bottom: 8px; }
+  .form-card .note { font-size: 15px; line-height: 20px; color: var(--brown-text); margin-bottom: 28px; }
+  .form { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 14px; letter-spacing: .2px; color: var(--brown-dark); font-weight: 700; }
+  .field input {
+    font-family: 'Lato', sans-serif; font-size: 15px; color: var(--brown-text);
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 17px; height: 50px; width: 100%; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input::placeholder { color: #a8968c; }
+  .field input:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(107, 66, 45, .15); }
+  .form .btn { align-self: flex-start; padding: 14px 28px; margin-top: 4px; }
+  .form-status { font-size: 15px; min-height: 22px; margin-top: 4px; }
+  .form-status.ok { color: #2f6b3a; }
+  .form-status.err { color: #9b2c2c; }
+
+  .map-section { padding: 48px 0 96px; }
+  .map-frame { position: relative; height: 420px; }
+  .map-frame .ph { background: #e9e1d4; }
+  .map-overlay {
+    position: absolute; left: 16px; bottom: 16px; background: rgba(255, 248, 239, .92);
+    backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 17px; max-width: 300px;
+  }
+  .map-overlay .eyebrow { font-size: 11px; }
+  .map-overlay p { font-size: 15px; color: var(--brown-dark); font-weight: 700; }
+  .social-bar {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 32px;
+  }
+  .social-link { display: flex; align-items: center; gap: 16px; }
+  .social-link .icon {
+    width: 40px; height: 40px; background: var(--cream-2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brown);
+  }
+  .social-link .icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .social-link small { display: block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--caramel); }
+  .social-link strong { font-size: 15px; color: var(--brown-dark); }
+  .directions { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--brown); padding: 12px 18px; border: 1px solid var(--brown); border-radius: var(--radius); background: var(--white); }
+  .directions svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  /* Footer */
+  .site-footer { background: var(--cream-2); border-top: 1px solid var(--line); padding: 48px 0 32px; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px;
+    padding-bottom: 40px; border-bottom: 1px solid var(--line);
+  }
+  .footer-col { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col h3 { font-size: 22px; }
+  .footer-col p, .footer-col li { font-size: 14px; line-height: 20px; color: var(--brown-text); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul a:hover { color: var(--brown-dark); }
+  .footer-col .brand-mini { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--brown-dark); line-height: 36px; font-weight: 500; }
+  .footer-col .hours li { display: flex; justify-content: space-between; gap: 16px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 32px; font-size: 12px; letter-spacing: .48px; }
+  .footer-bottom nav { display: flex; gap: 24px; font-size: 14px; }
+  .footer-bottom nav a:hover { color: var(--brown-dark); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .nav { gap: 20px; }
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 44px; line-height: 52px; }
+    h2 { font-size: 32px; line-height: 40px; }
+    .grid-2, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero { padding: 48px 0; }
+    .hero-media, .intro-media, .story-media { height: 360px; }
+    .map-frame { height: 320px; }
+    .brunch-trio { grid-template-columns: 1fr; }
+    .brunch-trio .frame { height: 260px; }
+    .section, .story, .promo, .brunch .section, .insta { padding: 64px 0; }
+    .intro { padding: 64px 0; }
+    .menu-toggle { display: inline-block; }
+    .nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--cream); flex-direction: column; align-items: flex-start;
+      gap: 0; padding: 8px 24px 20px; border-bottom: 1px solid var(--line);
+    }
+    .nav.open { display: flex; }
+    .nav a { padding: 12px 0; width: 100%; border-bottom: 1px solid var(--line); }
+    .nav a.active { border-bottom-color: var(--brown-dark); }
+    .site-header .container { position: relative; }
+    .header-cta { display: none; }
+    .section-head { margin-bottom: 32px; }
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 36px; line-height: 44px; letter-spacing: -0.5px; }
+    h2 { font-size: 28px; line-height: 36px; }
+    .lead, .section-head .sub { font-size: 16px; line-height: 26px; }
+    .products { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .details-card, .form-card { padding: 24px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .social-bar { padding: 20px; }
+    .hero-actions .btn, .final-cta .actions .btn { width: 100%; }
+    .brand { font-size: 24px; }
+    .map-overlay { position: static; max-width: none; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
+    .map-frame { height: auto; display: flex; flex-direction: column; }
+    .map-frame .ph { height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="container">
+    <a href="#home" class="brand">Maple &amp; Flour</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="nav" id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#">Our Menu</a>
+      <a href="#">Custom Cakes</a>
+      <a href="#">Our Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-solid header-cta">Order a Custom Cake</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+
+  <!-- 1. Hero -->
+  <div class="container hero">
+    <div class="grid-2">
+      <div class="hero-copy">
+        <span class="eyebrow">Freshly baked. Made with love.</span>
+        <h1>A Little Taste of<br>Homemade Happiness.</h1>
+        <p class="lead">From warm sourdough to beautiful celebration cakes, discover the little things that make every day sweeter.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-solid">Order a Custom Cake</a>
+          <a href="#menu" class="btn btn-outline">Explore Our Menu</a>
+        </div>
+      </div>
+      <div class="frame hero-media">
+        <div class="ph">Fresh sourdough bread and croissants on wooden surfaces<br>(replace with images/hero.jpg)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Brand Introduction -->
+  <div class="intro">
+    <div class="container">
+      <div class="grid-2">
+        <div class="frame intro-media">
+          <div class="ph">Warm Maple &amp; Flour bakery interior<br>(replace with images/bakery-interior.jpg)</div>
+        </div>
+        <div class="intro-copy">
+          <span class="eyebrow">Our little corner of happiness</span>
+          <h2>More Than a Bakery. A Place Made with Love.</h2>
+          <p class="lead">What started as a passion for baking has grown into a neighborhood favorite. For six years, we've been bringing people together through freshly baked bread, handmade pastries, and cakes made for life's sweetest moments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Best Sellers -->
+  <div class="container section" id="menu">
+    <div class="section-head">
+      <div class="stack">
+        <h2>Fresh from Our Kitchen</h2>
+        <p class="sub">Discover the treats our neighborhood can't get enough of.</p>
+      </div>
+      <a href="#menu" class="btn btn-outline">View Full Menu</a>
+    </div>
+    <div class="products">
+      <article class="frame product">
+        <div class="product-img"><div class="ph">Classic Artisan Sourdough<br>(images/sourdough.jpg)</div></div>
+        <div class="product-body">
+          <div class="product-top"><h3>Classic Artisan Sourdough</h3><span class="price">$9</span></div>
+          <p class="desc">Naturally fermented, with a crisp golden crust and soft, tangy center.</p>
+          <span class="tag">Sourdough</span>
+        </div>
+      </article>
+      <article class="frame product">
+        <div class="product-img"><div class="ph">Butter Croissant<br>(images/croissant.jpg)</div></div>
+        <div class="product-body">
+          <div class="product-top"><h3>Butter Croissant</h3><span class="price">$4</span></div>
+          <p class="desc">Delicately layered, golden, flaky, and baked fresh every morning.</p>
+          <span class="tag">Morning Pastry</span>
+        </div>
+      </article>
+      <article class="frame product">
+        <div class="product-img"><div class="ph">Custom Celebration Cake<br>(images/celebration-cake.jpg)</div></div>
+        <div class="product-body">
+          <div class="product-top"><h3>Custom Celebration Cake</h3><span class="price">From $45</span></div>
+          <p class="desc">Beautifully handcrafted cakes made to celebrate your special moments.</p>
+          <span class="tag">Made to Order</span>
+        </div>
+      </article>
+      <article class="frame product">
+        <div class="product-img"><div class="ph">Weekend Pancake Stack<br>(images/pancakes.jpg)</div></div>
+        <div class="product-body">
+          <div class="product-top"><h3>Weekend Pancake Stack</h3><span class="price">$12</span></div>
+          <p class="desc">Fluffy pancakes served with fresh seasonal toppings.</p>
+          <span class="tag">Seasonal</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 4. Custom Cake Promotion -->
+  <div class="promo">
+    <div class="container">
+      <div class="grid-2">
+        <div class="promo-copy">
+          <h2>Every Celebration Deserves a Beautiful Cake.</h2>
+          <p class="lead">From intimate birthdays to unforgettable weddings, we'll create something special just for your occasion.</p>
+          <div><a href="#contact" class="btn btn-cream">Let's Create Your Cake</a></div>
+        </div>
+        <div class="frame hero-media">
+          <div class="ph">Elegant custom celebration cake<br>(images/custom-cake.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Our Bakery Story -->
+  <div class="container story">
+    <div class="grid-2">
+      <div class="frame story-media">
+        <div class="ph">Baker at work shaping dough<br>(images/baker.jpg)</div>
+      </div>
+      <div class="story-copy">
+        <h2>Six Years of Baking Memories.</h2>
+        <p class="lead">At Maple &amp; Flour, we believe the best moments begin with something freshly baked. What began as a small neighborhood dream has become a place where familiar faces, warm conversations, and homemade goodness come together.</p>
+        <div><a href="#" class="btn btn-outline">Get to Know Us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Weekend Brunch -->
+  <div class="brunch">
+    <div class="container section">
+      <div class="section-head" style="margin-bottom:48px">
+        <div class="stack">
+          <span class="eyebrow">Weekend Menu</span>
+          <h2>Slow Mornings. Good Food. Happy Moments.</h2>
+          <p class="sub">Make your weekends a little more delicious with our freshly prepared brunch favorites.</p>
+        </div>
+      </div>
+      <div class="brunch-trio">
+        <div class="frame"><div class="ph">Weekend Brunch Pancakes<br>(images/brunch-pancakes.jpg)</div></div>
+        <div class="frame"><div class="ph">Avocado Toast on Sourdough<br>(images/avocado-toast.jpg)</div></div>
+        <div class="frame"><div class="ph">Coffee and Croissants<br>(images/coffee-croissants.jpg)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Instagram -->
+  <div class="container insta">
+    <div class="insta-head">
+      <h2>A Little More Sweetness on Instagram.</h2>
+      <p class="lead">Follow along for fresh bakes, behind-the-scenes moments, and daily bakery happiness.</p>
+    </div>
+    <div class="insta-grid">
+      <div class="frame"><div class="ph">Freshly glazed cinnamon rolls</div></div>
+      <div class="frame"><div class="ph">Scoring sourdough bread</div></div>
+      <div class="frame"><div class="ph">Seasonal berry galette</div></div>
+      <div class="frame"><div class="ph">Iced latte and almond cake</div></div>
+      <div class="frame"><div class="ph">Freshly baked baguettes</div></div>
+      <div class="frame"><div class="ph">Handmade floral birthday cake</div></div>
+    </div>
+    <a href="#" class="btn btn-outline">Follow @mapleandflourbakery</a>
+  </div>
+
+  <!-- 8. Final CTA -->
+  <div class="final-cta">
+    <div class="inner">
+      <h2>Your Next Favorite Treat Is Waiting.</h2>
+      <p class="lead">Drop by, explore our menu, or let us create something special for you.</p>
+      <div class="actions">
+        <a href="#menu" class="btn btn-solid">Explore Our Menu</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container page-head">
+    <div class="stack">
+      <span class="eyebrow">Get in touch</span>
+      <h1>We'd Love to Hear from You.</h1>
+      <p class="lead">Have a question, planning a celebration, or simply craving something delicious? Get in touch.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: bakery details & hours -->
+      <div class="frame details-card">
+        <div>
+          <h3>Bakery Details</h3>
+          <div class="detail-rows">
+            <div class="detail">
+              <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <div><div class="label">Address</div><div class="value">123 Maple Street, Portland, OR 97205</div></div>
+            </div>
+            <div class="detail">
+              <span class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <div><div class="label">Phone</div><div class="value"><a href="tel:+15035550142">+1 503-555-0142</a></div></div>
+            </div>
+            <div class="detail">
+              <span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+              <div><div class="label">Email</div><div class="value"><a href="mailto:hello@mapleandflour.example">hello@mapleandflour.example</a></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3>Opening Hours</h3>
+          <div class="hours-list">
+            <div><span>Tue – Fri</span><span>7:00 AM – 4:00 PM</span></div>
+            <div><span>Sat – Sun</span><span>8:00 AM – 5:00 PM</span></div>
+            <div><span>Monday</span><span>Closed</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: contact form (name, email, phone only) -->
+      <div class="frame form-card">
+        <h2>Send Us a Note</h2>
+        <p class="note">We typically reply within one business day. For same-day pastry availability, please give us a call.</p>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Clara Bennett" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="clara@example.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 (503) 555-0199" autocomplete="tel" required>
+          </div>
+          <button type="submit" class="btn btn-solid" id="submitBtn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Map & social -->
+  <div class="container map-section">
+    <div class="frame map-frame">
+      <div class="ph">Google Maps embed placeholder<br>(replace with your map embed)</div>
+      <div class="map-overlay">
+        <span class="eyebrow">Find Us</span>
+        <p>123 Maple Street, Portland, OR 97205</p>
+      </div>
+    </div>
+    <div class="social-bar">
+      <div class="social-link">
+        <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg></span>
+        <div><small>Instagram</small><strong>@mapleandflourbakery</strong></div>
+      </div>
+      <a href="https://maps.google.com/?q=123+Maple+Street+Portland+OR+97205" target="_blank" rel="noopener" class="directions">
+        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg> Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div class="brand-mini">Maple &amp; Flour</div>
+        <p>A Little Taste of Homemade Happiness.<br>Freshly baked artisan bread, pastries, and custom cakes in Portland.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#">Custom Cakes</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Opening Hours</h3>
+        <ul class="hours">
+          <li><span>Tue – Fri</span><span>7:00 AM – 4:00 PM</span></li>
+          <li><span>Sat – Sun</span><span>8:00 AM – 5:00 PM</span></li>
+          <li><span>Monday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Visit Us</h3>
+        <ul>
+          <li>123 Maple Street, Portland, OR 97205</li>
+          <li><a href="tel:+15035550142">+1 503-555-0142</a></li>
+          <li><a href="mailto:hello@mapleandflour.example">hello@mapleandflour.example</a></li>
+          <li><a href="#">@mapleandflourbakery</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Maple &amp; Flour. A Little Taste of Homemade Happiness.</span>
+      <nav>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ----- Mobile menu -----
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // ----- Contact form -> Google Apps Script -----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSAKuivgOC3QT4mStj_SLGmInCRufg4U4ept0B40gkCT1dCNq4iEH89RJgsIC4WHmm/exec";
+
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusEl = document.getElementById('formStatus');
+
+  function setStatus(message, type) {
+    statusEl.textContent = message;
+    statusEl.className = 'form-status ' + (type || '');
+  }
+  function showSuccess() {
+    setStatus("Thanks! Your message has been sent. We'll be in touch soon.", 'ok');
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+  }
+  function showError() {
+    setStatus('Sorry, something went wrong. Please try again or call us at +1 503-555-0142.', 'err');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = form.elements['name'].value.trim();
+    const email = form.elements['email'].value.trim();
+    const phone = form.elements['phone'].value.trim();
+
+    if (!name || !email || !phone) {
+      setStatus('Please fill in your name, email, and phone number.', 'err');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    setStatus('');
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
